@@ -55,7 +55,7 @@ a{color:var(--acc)}
 </head>
 <body>
 <header>
-  <h1>🃏 CardScan → Cardmarket</h1>
+  <h1>🃏 CardScan → Cardmarket <span style="font-size:12px;color:#9aa1c7;font-weight:400">v3</span></h1>
   <div class="seg" id="gameSeg">
     <button data-game="mtg" class="on">Magic</button>
     <button data-game="ygo">Yu-Gi-Oh!</button>
@@ -89,7 +89,7 @@ a{color:var(--acc)}
     <div id="camwrap">
       <video id="video" playsinline muted></video>
       <div id="frame"><div id="band"></div></div>
-      <div id="camhint">Kamera starten und die Karte in den weißen Rahmen legen.<br>Der gelbe Balken muss auf dem Kartennamen liegen.</div>
+      <div id="camhint">Kamera starten und die Karte in den weißen Rahmen legen.<br>Der gelbe Balken liegt unten links auf Setcode und Nummer.</div>
     </div>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="btnCam">Kamera starten</button>
@@ -99,7 +99,7 @@ a{color:var(--acc)}
     <canvas id="crop"></canvas>
     <div id="status"></div>
     <div class="row" style="margin-top:10px">
-      <input type="text" id="q" placeholder="Erkannter Name – korrigieren oder selbst tippen" autocomplete="off">
+      <input type="text" id="q" placeholder="Setcode, Nummer oder Name" autocomplete="off">
       <button class="btn" id="btnSearch">Suchen</button>
     </div>
   </section>
@@ -543,6 +543,7 @@ function showHit(hits, k) {
     const pr = priceOf(game, p.id);
     tb.append(el("tr", null,
       el("td", null, String(p.id)),
+      el("td", null, (String(p.code || p.pass || "") + (p.rarity ? " · " + p.rarity : "")) || "–"),
       el("td", null, String(p.exp ?? "")),
       el("td", { class: "r" }, fmtEur(pr && pr.trend)),
       el("td", { class: "r" }, fmtEur(pr && pr.low)),
@@ -553,7 +554,7 @@ function showHit(hits, k) {
           addToList({ game, name, id: p.id, exp: p.exp ?? "", foil: fo, trend: typeof t === "number" ? t : null }); } }, "+ Liste"))));
   });
   box.append(el("div", { class: "scroll" }, el("table", null,
-    el("thead", null, el("tr", null, el("th", null, "idProduct"), el("th", null, "Edition (ID)"), el("th", { class: "r" }, "Trend"), el("th", { class: "r" }, "Ab"), el("th", { class: "r" }, "Foil-Trend"), el("th", { class: "r" }, ""))), tb)));
+    el("thead", null, el("tr", null, el("th", null, "idProduct"), el("th", null, "Nummer"), el("th", null, "Edition (ID)"), el("th", { class: "r" }, "Trend"), el("th", { class: "r" }, "Ab"), el("th", { class: "r" }, "Foil-Trend"), el("th", { class: "r" }, ""))), tb)));
   box.append(el("p", { class: "mut" }, state.prices[game]
     ? "Preise in Euro laut Cardmarket-Preisliste (alle Länder und Sprachen, ohne Versand): Trend = Preistrend, Ab = günstigstes Angebot, Foil-Trend = Preistrend der Foil-Version. Der Knopf „Cardmarket ↗“ öffnet die Live-Angebote mit deinem Filter, günstigstes zuerst."
     : "Preise nicht geladen – oben „Von Cardmarket laden“ oder die Preisliste über „JSON wählen“ laden."));
